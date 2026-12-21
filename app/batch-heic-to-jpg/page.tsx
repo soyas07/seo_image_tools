@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import ConverterTool from "@/components/ConverterTool";
 import RelatedTools from "@/components/RelatedTools";
 import FAQ from "@/components/FAQ";
+import JsonLd from "@/components/JsonLd";
+import { toolJsonLd, pageOpenGraph } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Batch Convert HEIC to JPG — Convert 50 Files at Once Free",
   description: "Batch convert HEIC photos to JPG online free. Upload up to 50 iPhone photos at once. No software, no watermarks.",
   keywords: ["batch convert heic to jpg", "batch heic to jpg", "convert multiple heic to jpg", "heic to jpg bulk converter"],
-  alternates: { canonical: "https://rawconvert.com/batch-heic-to-jpg" },
+  alternates: { canonical: "https://www.rawconvert.com/batch-heic-to-jpg" },
+  openGraph: pageOpenGraph("Batch Convert HEIC to JPG — Convert 50 Files at Once Free", "Batch convert HEIC photos to JPG online free. Upload up to 50 iPhone photos at once. No software, no watermarks.", "/batch-heic-to-jpg"),
 };
 
 const FAQ_ITEMS = [
@@ -20,6 +23,7 @@ const FAQ_ITEMS = [
 export default function BatchHeicToJpgPage() {
   return (
     <>
+      <JsonLd data={toolJsonLd({ slug: "batch-heic-to-jpg", name: "Batch Convert HEIC to JPG", description: String(metadata.description), faq: FAQ_ITEMS })} />
       <ConverterTool title="Batch HEIC to JPG converter" subtitle="Convert up to 50 iPhone HEIC photos to JPG at once — download all files individually." acceptExtensions={[".heic", ".heif"]} inputFormat="heic" defaultOutputFormat="jpg" isBatch={true} apiRoute="/api/convert" />
       <div className="max-w-2xl mx-auto px-4">
         <FAQ items={FAQ_ITEMS} />

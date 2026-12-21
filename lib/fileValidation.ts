@@ -35,6 +35,7 @@ export function getOutputMime(format: string): string {
     jpg: "image/jpeg",
     png: "image/png",
     webp: "image/webp",
+    tiff: "image/tiff",
   };
   return mimes[format] ?? "image/jpeg";
 }

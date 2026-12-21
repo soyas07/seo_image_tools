@@ -7,6 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/"],
     },
-    sitemap: "https://rawconvert.com/sitemap.xml",
+    sitemap: "https://www.rawconvert.com/sitemap.xml",
+    host: "https://www.rawconvert.com",
   };
 }

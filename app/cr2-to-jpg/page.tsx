@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import ConverterTool from "@/components/ConverterTool";
 import RelatedTools from "@/components/RelatedTools";
 import FAQ from "@/components/FAQ";
+import JsonLd from "@/components/JsonLd";
+import { toolJsonLd, pageOpenGraph } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "CR2 to JPG Converter — Free Canon RAW Converter Online",
-  description: "Convert Canon CR2 RAW photos to JPG free online. Full resolution, no software required.",
+  description: "Convert Canon CR2 RAW photos to JPG, PNG or WebP free online. Works with EOS 5D, 7D, Rebel and other Canon DSLRs. No software, no signup, no watermarks.",
   keywords: ["cr2 to jpg", "canon raw to jpg", "cr2 to jpg online converter", "convert cr2 to jpg free"],
-  alternates: { canonical: "https://rawconvert.com/cr2-to-jpg" },
+  alternates: { canonical: "https://www.rawconvert.com/cr2-to-jpg" },
+  openGraph: pageOpenGraph("CR2 to JPG Converter — Free Canon RAW Converter Online", "Convert Canon CR2 RAW photos to JPG, PNG or WebP free online. Works with EOS 5D, 7D, Rebel and other Canon DSLRs. No software, no signup, no watermarks.", "/cr2-to-jpg"),
 };
 
 const FAQ_ITEMS = [
@@ -19,7 +22,8 @@ const FAQ_ITEMS = [
 export default function Cr2ToJpgPage() {
   return (
     <>
-      <ConverterTool title="CR2 to JPG converter" subtitle="Convert Canon RAW (.cr2) files to shareable JPG — no Lightroom needed." acceptExtensions={[".cr2", ".CR2"]} inputFormat="cr2" defaultOutputFormat="jpg" />
+      <JsonLd data={toolJsonLd({ slug: "cr2-to-jpg", name: "CR2 to JPG Converter", description: String(metadata.description), faq: FAQ_ITEMS })} />
+      <ConverterTool title="CR2 to JPG converter" subtitle="Convert Canon RAW (.cr2) files to shareable JPG — no Lightroom needed." acceptExtensions={[".cr2", ".CR2"]} inputFormat="cr2" defaultOutputFormat="jpg" engine="raw" outputFormats={["jpg", "png", "webp", "tiff"]} />
       <div className="max-w-2xl mx-auto px-4">
         <FAQ items={FAQ_ITEMS} />
         <RelatedTools currentSlug="cr2-to-jpg" />

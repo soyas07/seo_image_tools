@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
 
     let out: Buffer;
     if (format === "jpeg") out = await pipeline.jpeg({ quality, mozjpeg: true }).toBuffer();
-    else if (format === "png") out = await pipeline.png({ quality }).toBuffer();
+    else if (format === "png") out = await pipeline.png({ compressionLevel: 7 }).toBuffer();
     else out = await pipeline.webp({ quality }).toBuffer();
 
     const ext = getOutputExtension(format);

@@ -3,8 +3,18 @@
 import { useState, useRef, useCallback } from "react";
 import { cn, formatBytes, getSavingsPercent } from "@/lib/utils";
 import AdSlot from "@/components/AdSlot";
+import { convertRawPreview, convertRawFull, convertToLossless } from "@/lib/clientConvert";
 
-type OutputFormat = "jpg" | "png" | "webp";
+type OutputFormat = "jpg" | "png" | "webp" | "tiff";
+
+// PNG and TIFF are lossless, so a quality setting does not apply to them.
+const LOSSLESS: OutputFormat[] = ["png", "tiff"];
+/**
+ * Where conversion happens. "server" posts to an API route (limited to 4.5 MB
+ * on Vercel). "raw" and "lossless" run entirely in the browser.
+ */
+type Engine = "server" | "raw" | "lossless";
+const CLIENT_MAX_BYTES = 200 * 1024 * 1024;
 type FileStatus = "queued" | "converting" | "done" | "error";
 
 interface ConvertFile {
@@ -14,6 +24,7 @@ interface ConvertFile {
   outputUrl?: string;
   outputName?: string;
   outputSize?: number;
+  outputDims?: string;
   error?: string;
 }
 
@@ -25,6 +36,8 @@ interface ConverterToolProps {
   subtitle: string;
   isBatch?: boolean;
   apiRoute?: string;
+  outputFormats?: OutputFormat[];
+  engine?: Engine;
 }
 
 export default function ConverterTool({
@@ -34,7 +47,11 @@ export default function ConverterTool({
   subtitle,
   isBatch = false,
   apiRoute = "/api/convert",
+  outputFormats = ["jpg", "png", "webp"],
+  engine = "server",
 }: ConverterToolProps) {
+  const isClient = engine !== "server";
+  const [fullRes, setFullRes] = useState(false);
   const [files, setFiles] = useState<ConvertFile[]>([]);
   const [quality, setQuality] = useState(90);
   const [format, setFormat] = useState<OutputFormat>(defaultOutputFormat);
@@ -64,6 +81,20 @@ export default function ConverterTool({
   const convertFile = async (entry: ConvertFile) => {
     setFiles((prev) => prev.map((f) => (f.id === entry.id ? { ...f, status: "converting" } : f)));
     try {
+      if (isClient) {
+        if (entry.file.size > CLIENT_MAX_BYTES) throw new Error("File too large. Max size is 200 MB.");
+        const result =
+          engine === "lossless"
+            ? await convertToLossless(entry.file, format === "tiff" ? "tiff" : "png")
+            : fullRes
+              ? await convertRawFull(entry.file, format, quality)
+              : await convertRawPreview(entry.file, format, quality);
+        const outputUrl = URL.createObjectURL(result.blob);
+        const outputName = `${entry.file.name.replace(/\.[^.]+$/, "")}.${format}`;
+        const outputDims = result.width ? `${result.width} × ${result.height}` : undefined;
+        setFiles((prev) => prev.map((f) => f.id === entry.id ? { ...f, status: "done", outputUrl, outputName, outputSize: result.blob.size, outputDims } : f));
+        return;
+      }
       const fd = new FormData();
       fd.append("file", entry.file);
       fd.append("quality", quality.toString());
@@ -85,7 +116,9 @@ export default function ConverterTool({
 
   const convertAll = async () => {
     const queued = files.filter((f) => f.status === "queued");
-    for (let i = 0; i < queued.length; i += 3) await Promise.all(queued.slice(i, i + 3).map(convertFile));
+    // In-browser decoding is memory-heavy, so convert one file at a time there.
+    const parallel = isClient ? 1 : 3;
+    for (let i = 0; i < queued.length; i += parallel) await Promise.all(queued.slice(i, i + parallel).map(convertFile));
   };
 
   const downloadFile = (entry: ConvertFile) => {
@@ -98,6 +131,12 @@ export default function ConverterTool({
 
   const removeFile = (id: string) => setFiles((prev) => prev.filter((f) => f.id !== id));
   const reset = () => setFiles([]);
+
+  const qualityLabel = LOSSLESS.includes(format)
+    ? "Lossless"
+    : engine === "raw" && !fullRes && format === "jpg"
+      ? "Camera original"
+      : `${quality}%`;
 
   const hasFiles = files.length > 0;
   const hasDone = files.some((f) => f.status === "done");
@@ -117,7 +156,7 @@ export default function ConverterTool({
       <div className="grid grid-cols-3 gap-2 mb-5">
         {[
           { n: "2M+",    l: "Files converted" },
-          { n: "50 MB",  l: "Max file size" },
+          { n: isClient ? "200 MB" : "50 MB", l: "Max file size" },
           { n: isBatch ? "50" : "Free", l: isBatch ? "Files per batch" : "No signup" },
         ].map((s) => (
           <div key={s.l} className="bg-gray-50 rounded-lg px-3 py-2">
@@ -145,7 +184,7 @@ export default function ConverterTool({
             </svg>
           </div>
           <p className="text-sm font-medium text-gray-800 mb-1">Drop {isBatch ? "files" : "a file"} here, or click to browse</p>
-          <p className="text-xs text-gray-400 mb-4">{acceptExtensions.join(", ")} · Max {isBatch ? "50 files, " : ""}50 MB each</p>
+          <p className="text-xs text-gray-400 mb-4">{acceptExtensions.join(", ")} · Max {isBatch ? "50 files, " : ""}{isClient ? "200" : "50"} MB each</p>
           <span className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-blue-600 bg-blue-50 rounded-lg">
             Choose {isBatch ? "files" : "file"}
           </span>
@@ -158,8 +197,8 @@ export default function ConverterTool({
         <div className="grid grid-cols-2 gap-3 mb-4">
           <div className="bg-white rounded-xl border border-gray-100 p-4">
             <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2.5">Output format</p>
-            <div className="flex gap-2">
-              {(["jpg", "png", "webp"] as OutputFormat[]).map((f) => (
+            <div className="flex flex-wrap gap-2">
+              {outputFormats.map((f) => (
                 <button key={f} onClick={() => setFormat(f)} className={cn("px-3 py-1.5 rounded-lg text-xs font-medium transition-colors", format === f ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200")}>
                   {f.toUpperCase()}
                 </button>
@@ -169,11 +208,27 @@ export default function ConverterTool({
           <div className="bg-white rounded-xl border border-gray-100 p-4">
             <div className="flex items-center justify-between mb-2.5">
               <p className="text-xs font-medium text-gray-400 uppercase tracking-wider">Quality</p>
-              <span className="text-xs font-medium text-gray-700">{quality}%</span>
+              <span className="text-xs font-medium text-gray-700 text-right">{qualityLabel}</span>
             </div>
-            <input type="range" min={10} max={100} step={5} value={quality} onChange={(e) => setQuality(parseInt(e.target.value))} className="w-full accent-blue-600" />
+            <input type="range" min={10} max={100} step={5} value={quality} disabled={qualityLabel !== `${quality}%`} onChange={(e) => setQuality(parseInt(e.target.value))} className="w-full accent-blue-600 disabled:opacity-40" aria-label="Output quality" />
           </div>
         </div>
+      )}
+
+      {/* Full-resolution decoding (RAW only) */}
+      {!hasFiles && engine === "raw" && (
+        <label className="flex items-start gap-3 bg-white rounded-xl border border-gray-100 p-4 mb-4 cursor-pointer">
+          <input type="checkbox" checked={fullRes} onChange={(e) => setFullRes(e.target.checked)} className="mt-0.5 accent-blue-600" />
+          <span>
+            <span className="block text-xs font-medium text-gray-800">Full resolution</span>
+            <span className="block text-xs text-gray-400 mt-0.5 leading-relaxed">
+              Decodes every pixel from the camera&apos;s sensor data: about 10 seconds for most cameras, 20–30 seconds for
+              Fujifilm, and best on a computer. Recommended for Sony, Fujifilm and Olympus, whose built-in preview is
+              smaller than the photo. Colours are a neutral rendering rather than your camera&apos;s picture style. Off:
+              uses the camera&apos;s own preview, which is instant.
+            </span>
+          </span>
+        </label>
       )}
 
       {/* File list */}
@@ -194,8 +249,9 @@ export default function ConverterTool({
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-medium text-gray-800 truncate">{entry.status === "done" ? entry.outputName : entry.file.name}</p>
                   <p className="text-xs text-gray-400 mt-0.5">
+                    {entry.outputDims && <span className="mr-1.5 text-gray-500">{entry.outputDims} ·</span>}
                     {formatBytes(entry.file.size)}
-                    {entry.outputSize != null && <><span className="mx-1">→</span>{formatBytes(entry.outputSize)}<span className="ml-1 text-green-600 font-medium">−{getSavingsPercent(entry.file.size, entry.outputSize)}%</span></>}
+                    {entry.outputSize != null && <><span className="mx-1">→</span>{formatBytes(entry.outputSize)}{entry.outputSize < entry.file.size && <span className="ml-1 text-green-600 font-medium">−{getSavingsPercent(entry.file.size, entry.outputSize)}%</span>}</>}
                   </p>
                   {entry.status === "converting" && <div className="mt-1.5 h-0.5 bg-gray-100 rounded-full overflow-hidden"><div className="h-full bg-blue-500 rounded-full progress-indeterminate" style={{ width: "30%" }} /></div>}
                   {entry.status === "error" && <p className="text-xs text-red-500 mt-0.5">{entry.error}</p>}
@@ -250,7 +306,9 @@ export default function ConverterTool({
       {/* Privacy strip */}
       <div className="mt-4 flex items-center gap-2 text-xs text-gray-400 bg-gray-50 rounded-xl px-4 py-3">
         <svg width="13" height="13" viewBox="0 0 13 13" fill="none" className="flex-shrink-0"><path d="M6.5 1L2 3v3.5c0 2.8 2.2 5 4.5 5.5C9.3 11.5 11.5 9.3 11.5 6.5V3L6.5 1z" stroke="#9CA3AF" strokeWidth="1.1" fill="none" /><path d="M4 6.5l1.5 1.5 3-3" stroke="#22C55E" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        Files processed securely — never stored, never shared. Deleted automatically within 1 hour.
+        {isClient
+          ? "Converted in your browser — your file never leaves your device."
+          : "Files processed securely — never stored, never shared. Deleted automatically within 1 hour."}
       </div>
 
       {/* In-content ad */}

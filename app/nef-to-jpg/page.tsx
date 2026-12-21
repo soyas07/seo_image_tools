@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import ConverterTool from "@/components/ConverterTool";
 import RelatedTools from "@/components/RelatedTools";
 import FAQ from "@/components/FAQ";
+import JsonLd from "@/components/JsonLd";
+import { toolJsonLd, pageOpenGraph } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "NEF to JPG Converter — Free Nikon RAW Converter Online",
-  description: "Convert Nikon NEF RAW photos to JPG free online. Full resolution preserved. No software required.",
+  description: "Convert Nikon NEF RAW photos to JPG, PNG or WebP free online. No Lightroom or Photoshop needed, no signup. Converted in your browser — nothing is uploaded.",
   keywords: ["nef to jpg", "nef to jpg online converter", "nikon raw to jpg", "convert nef to jpg free"],
-  openGraph: { title: "NEF to JPG — Free Nikon RAW Converter", url: "https://rawconvert.com/nef-to-jpg" },
-  alternates: { canonical: "https://rawconvert.com/nef-to-jpg" },
+  alternates: { canonical: "https://www.rawconvert.com/nef-to-jpg" },
+  openGraph: pageOpenGraph("NEF to JPG Converter — Free Nikon RAW Converter Online", "Convert Nikon NEF RAW photos to JPG, PNG or WebP free online. No Lightroom or Photoshop needed, no signup. Converted in your browser — nothing is uploaded.", "/nef-to-jpg"),
 };
 
 const FAQ_ITEMS = [
@@ -21,7 +23,8 @@ const FAQ_ITEMS = [
 export default function NefToJpgPage() {
   return (
     <>
-      <ConverterTool title="NEF to JPG converter" subtitle="Convert Nikon RAW (.nef) files to shareable JPG — no Lightroom or Photoshop needed." acceptExtensions={[".nef", ".NEF"]} inputFormat="nef" defaultOutputFormat="jpg" />
+      <JsonLd data={toolJsonLd({ slug: "nef-to-jpg", name: "NEF to JPG Converter", description: String(metadata.description), faq: FAQ_ITEMS })} />
+      <ConverterTool title="NEF to JPG converter" subtitle="Convert Nikon RAW (.nef) files to shareable JPG — no Lightroom or Photoshop needed." acceptExtensions={[".nef", ".NEF"]} inputFormat="nef" defaultOutputFormat="jpg" engine="raw" outputFormats={["jpg", "png", "webp", "tiff"]} />
       <div className="max-w-2xl mx-auto px-4">
         <FAQ items={FAQ_ITEMS} />
         <RelatedTools currentSlug="nef-to-jpg" />

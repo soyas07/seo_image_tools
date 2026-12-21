@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import ImageResizeTool from "@/components/ImageResizeTool";
 import RelatedTools from "@/components/RelatedTools";
 import FAQ from "@/components/FAQ";
+import JsonLd from "@/components/JsonLd";
+import { toolJsonLd, pageOpenGraph } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Image Resize Online — Free Image Resizer",
-  description: "Resize images online free to exact pixel dimensions. Supports JPG, PNG, WebP. Maintains aspect ratio. No signup needed.",
+  title: "Resize Image Online — Free Image Resizer for JPG, PNG, WebP",
+  description: "Resize images online free to exact pixel dimensions. Keep the aspect ratio or set width and height freely. Supports JPG, PNG and WebP — no signup, no watermarks.",
   keywords: ["image resize online", "resize image free", "image resizer", "resize jpg online", "resize png online free"],
-  alternates: { canonical: "https://rawconvert.com/image-resize" },
+  alternates: { canonical: "https://www.rawconvert.com/image-resize" },
+  openGraph: pageOpenGraph("Resize Image Online — Free Image Resizer for JPG, PNG, WebP", "Resize images online free to exact pixel dimensions. Keep the aspect ratio or set width and height freely. Supports JPG, PNG and WebP — no signup, no watermarks.", "/image-resize"),
 };
 
 const FAQ_ITEMS = [
@@ -20,6 +23,7 @@ const FAQ_ITEMS = [
 export default function ImageResizePage() {
   return (
     <>
+      <JsonLd data={toolJsonLd({ slug: "image-resize", name: "Resize Image Online", description: String(metadata.description), faq: FAQ_ITEMS })} />
       <ImageResizeTool />
       <div className="max-w-2xl mx-auto px-4">
         <FAQ items={FAQ_ITEMS} />

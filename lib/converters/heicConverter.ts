@@ -1,6 +1,6 @@
 import sharp from "sharp";
 
-type OutputFormat = "jpeg" | "png" | "webp";
+type OutputFormat = "jpeg" | "png" | "webp" | "tiff";
 
 export interface ConvertOptions {
   quality?: number;
@@ -37,7 +37,9 @@ export async function convertHeicToJpg(
   if (format === "jpeg") {
     outputBuffer = await pipeline.jpeg({ quality, mozjpeg: true, progressive: true }).toBuffer();
   } else if (format === "png") {
-    outputBuffer = await pipeline.png({ quality, compressionLevel: 8 }).toBuffer();
+    outputBuffer = await pipeline.png({ compressionLevel: 8 }).toBuffer();
+  } else if (format === "tiff") {
+    outputBuffer = await pipeline.tiff({ compression: "lzw" }).toBuffer();
   } else {
     outputBuffer = await pipeline.webp({ quality }).toBuffer();
   }

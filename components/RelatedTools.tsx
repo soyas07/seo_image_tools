@@ -7,11 +7,16 @@ interface RelatedToolsProps {
 }
 
 export default function RelatedTools({ currentSlug, max = 6 }: RelatedToolsProps) {
-  const related = TOOLS.filter((t) => t.slug !== currentSlug).slice(0, max);
+  const current = TOOLS.find((t) => t.slug === currentSlug);
+  const others = TOOLS.filter((t) => t.slug !== currentSlug);
+  // Same-category tools first (e.g. other camera RAW converters), then the rest.
+  const sameCategory = others.filter((t) => t.category === current?.category);
+  const rest = others.filter((t) => t.category !== current?.category);
+  const related = [...sameCategory, ...rest].slice(0, max);
 
   return (
     <div className="pb-10">
-      <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-3">Related tools</p>
+      <h2 className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-3">Related tools</h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
         {related.map((tool) => (
           <Link

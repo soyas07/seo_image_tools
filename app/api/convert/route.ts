@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
     const format = ((formData.get("format") as string) ?? "jpeg").replace(
       "jpg",
       "jpeg"
-    ) as "jpeg" | "png" | "webp";
+    ) as "jpeg" | "png" | "webp" | "tiff";
 
     if (!file) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });

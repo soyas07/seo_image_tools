@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import ConverterTool from "@/components/ConverterTool";
 import RelatedTools from "@/components/RelatedTools";
 import FAQ from "@/components/FAQ";
+import JsonLd from "@/components/JsonLd";
+import { toolJsonLd, pageOpenGraph } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "WebP to JPG Converter — Free Online",
-  description: "Convert WebP images to JPG free online. WebP is Google's modern format — convert to JPG for wider compatibility.",
+  description: "Convert WebP images to JPG free online for apps, email and older software that cannot open WebP. Also converts WebP to PNG. No signup, no watermarks.",
   keywords: ["webp to jpg", "webp to jpg converter", "convert webp to jpeg online free", "webp to png"],
-  alternates: { canonical: "https://rawconvert.com/webp-to-jpg" },
+  alternates: { canonical: "https://www.rawconvert.com/webp-to-jpg" },
+  openGraph: pageOpenGraph("WebP to JPG Converter — Free Online", "Convert WebP images to JPG free online for apps, email and older software that cannot open WebP. Also converts WebP to PNG. No signup, no watermarks.", "/webp-to-jpg"),
 };
 
 const FAQ_ITEMS = [
@@ -19,6 +22,7 @@ const FAQ_ITEMS = [
 export default function WebpToJpgPage() {
   return (
     <>
+      <JsonLd data={toolJsonLd({ slug: "webp-to-jpg", name: "WebP to JPG Converter", description: String(metadata.description), faq: FAQ_ITEMS })} />
       <ConverterTool title="WebP to JPG converter" subtitle="Convert Google WebP images to universally compatible JPG — free online." acceptExtensions={[".webp"]} inputFormat="webp" defaultOutputFormat="jpg" />
       <div className="max-w-2xl mx-auto px-4">
         <FAQ items={FAQ_ITEMS} />

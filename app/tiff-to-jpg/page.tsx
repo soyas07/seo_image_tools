@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import ConverterTool from "@/components/ConverterTool";
 import RelatedTools from "@/components/RelatedTools";
 import FAQ from "@/components/FAQ";
+import JsonLd from "@/components/JsonLd";
+import { toolJsonLd, pageOpenGraph } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "TIFF to JPG Converter — Free Online",
-  description: "Convert TIFF images to JPG free online. Supports large files up to 50 MB. No software required.",
+  description: "Convert TIFF and TIF images to JPG free online. Handles large files up to 50 MB and can also output PNG or WebP. No software, no signup, no watermarks.",
   keywords: ["tiff to jpg", "tiff to jpg converter online", "convert tiff to jpeg free", "tif to jpg"],
-  alternates: { canonical: "https://rawconvert.com/tiff-to-jpg" },
+  alternates: { canonical: "https://www.rawconvert.com/tiff-to-jpg" },
+  openGraph: pageOpenGraph("TIFF to JPG Converter — Free Online", "Convert TIFF and TIF images to JPG free online. Handles large files up to 50 MB and can also output PNG or WebP. No software, no signup, no watermarks.", "/tiff-to-jpg"),
 };
 
 const FAQ_ITEMS = [
@@ -19,6 +22,7 @@ const FAQ_ITEMS = [
 export default function TiffToJpgPage() {
   return (
     <>
+      <JsonLd data={toolJsonLd({ slug: "tiff-to-jpg", name: "TIFF to JPG Converter", description: String(metadata.description), faq: FAQ_ITEMS })} />
       <ConverterTool title="TIFF to JPG converter" subtitle="Convert large TIFF images to compact JPG — free, no software needed." acceptExtensions={[".tiff", ".tif"]} inputFormat="tiff" defaultOutputFormat="jpg" />
       <div className="max-w-2xl mx-auto px-4">
         <FAQ items={FAQ_ITEMS} />
