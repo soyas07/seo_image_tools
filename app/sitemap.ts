@@ -20,5 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: tool.badge === "popular" ? 0.9 : 0.8,
     })),
+    ...["about", "contact", "privacy", "terms"].map((slug) => ({
+      url: `${SITE_URL}/${slug}`,
+      lastModified: new Date("2026-12-22"),
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    })),
   ];
 }

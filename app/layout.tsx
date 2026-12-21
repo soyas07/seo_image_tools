@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import { Analytics } from "@vercel/analytics/next";
 import { siteJsonLd, OG_DEFAULTS, SITE_URL } from "@/lib/seo";
 
 const geist = Geist({
@@ -42,6 +43,8 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        {/* Cookieless page-view analytics. Turn on Web Analytics for the project in the Vercel dashboard. */}
+        <Analytics />
       </body>
     </html>
   );

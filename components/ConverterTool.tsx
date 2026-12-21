@@ -155,7 +155,7 @@ export default function ConverterTool({
       {/* Stats bar */}
       <div className="grid grid-cols-3 gap-2 mb-5">
         {[
-          { n: "2M+",    l: "Files converted" },
+          { n: "Private", l: isClient ? "Runs in your browser" : "Files never stored" },
           { n: isClient ? "200 MB" : "50 MB", l: "Max file size" },
           { n: isBatch ? "50" : "Free", l: isBatch ? "Files per batch" : "No signup" },
         ].map((s) => (

@@ -47,24 +47,21 @@ export default function Footer() {
           {/* Column 3 — Legal */}
           <div>
             <p className="text-xs font-semibold text-gray-900 mb-3 uppercase tracking-wider">
-              Legal
+              Company
             </p>
             <ul className="space-y-2">
-              <li>
-                <a href="/privacy" className="text-xs text-gray-500 hover:text-blue-600">
-                  Privacy policy
-                </a>
-              </li>
-              <li>
-                <a href="/terms" className="text-xs text-gray-500 hover:text-blue-600">
-                  Terms of use
-                </a>
-              </li>
-              <li>
-                <a href="mailto:hello@rawconvert.com" className="text-xs text-gray-500 hover:text-blue-600">
-                  Contact
-                </a>
-              </li>
+              {[
+                { href: "/about", label: "About" },
+                { href: "/privacy", label: "Privacy policy" },
+                { href: "/terms", label: "Terms of use" },
+                { href: "/contact", label: "Contact" },
+              ].map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-xs text-gray-500 hover:text-blue-600 transition-colors">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -75,7 +72,7 @@ export default function Footer() {
             </p>
             <div className="space-y-2">
               {[
-                "Files deleted after 1 hour",
+                "Files never stored",
                 "No account required",
                 "No watermarks ever",
               ].map((item) => (
