@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: ["heic to jpg", "heic to jpeg", "heic converter", "heic to jpg converter", "convert heic to jpg online free", "iphone heic to jpg", "heic to png"],
-  alternates: { canonical: "https://www.rawconvert.com/heic-to-jpg" },
+  alternates: { canonical: "https://rawconvert.com/heic-to-jpg" },
   openGraph: pageOpenGraph(TITLE, DESCRIPTION, "/heic-to-jpg"),
 };
 

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: ["image resizer", "resize image online", "image scaling", "image size converter", "photo resolution converter", "image resizer online", "resize image"],
-  alternates: { canonical: "https://www.rawconvert.com/image-resize" },
+  alternates: { canonical: "https://rawconvert.com/image-resize" },
   openGraph: pageOpenGraph(TITLE, DESCRIPTION, "/image-resize"),
 };
 

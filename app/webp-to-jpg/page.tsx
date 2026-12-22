@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: ["webp to jpg", "convert webp to jpg", "webp to jpg converter", "webp to jpeg", "webp to jpg online", "webp file to jpg", "webp to png"],
-  alternates: { canonical: "https://www.rawconvert.com/webp-to-jpg" },
+  alternates: { canonical: "https://rawconvert.com/webp-to-jpg" },
   openGraph: pageOpenGraph(TITLE, DESCRIPTION, "/webp-to-jpg"),
 };
 

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "CR2 to JPG Converter — Free Canon RAW Converter Online",
   description: "Convert Canon CR2 RAW photos to JPG, PNG or WebP free online. Works with EOS 5D, 7D, Rebel and other Canon DSLRs. No software, no signup, no watermarks.",
   keywords: ["cr2 to jpg", "canon raw to jpg", "cr2 to jpg online converter", "convert cr2 to jpg free"],
-  alternates: { canonical: "https://www.rawconvert.com/cr2-to-jpg" },
+  alternates: { canonical: "https://rawconvert.com/cr2-to-jpg" },
   openGraph: pageOpenGraph("CR2 to JPG Converter — Free Canon RAW Converter Online", "Convert Canon CR2 RAW photos to JPG, PNG or WebP free online. Works with EOS 5D, 7D, Rebel and other Canon DSLRs. No software, no signup, no watermarks.", "/cr2-to-jpg"),
 };
 

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: ["image to base64", "image to base64 converter", "convert image to base64", "jpg to base64", "png to base64", "image to base64 online", "base64 image encoder"],
-  alternates: { canonical: "https://www.rawconvert.com/image-to-base64" },
+  alternates: { canonical: "https://rawconvert.com/image-to-base64" },
   openGraph: pageOpenGraph(TITLE, DESCRIPTION, "/image-to-base64"),
 };
 

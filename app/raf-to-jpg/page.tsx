@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: ["raf to jpg", "raf to jpg converter", "fujifilm raw to jpg", "convert raf to jpg online free", "fuji raw converter"],
-  alternates: { canonical: "https://www.rawconvert.com/raf-to-jpg" },
+  alternates: { canonical: "https://rawconvert.com/raf-to-jpg" },
   openGraph: pageOpenGraph(TITLE, DESCRIPTION, "/raf-to-jpg"),
 };
 

@@ -1,6 +1,6 @@
 import type { FAQItem } from "@/components/FAQ";
 
-export const SITE_URL = "https://www.rawconvert.com";
+export const SITE_URL = "https://rawconvert.com";
 export const SITE_NAME = "RawConvert";
 
 interface ToolSchemaInput {

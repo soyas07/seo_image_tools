@@ -10,7 +10,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} — Free Online RAW & Image Converter` },
   description: DESCRIPTION,
-  alternates: { canonical: "https://www.rawconvert.com/about" },
+  alternates: { canonical: "https://rawconvert.com/about" },
   openGraph: pageOpenGraph(TITLE, DESCRIPTION, "/about"),
 };
 

@@ -9,7 +9,7 @@ const DESCRIPTION = "Contact RawConvert with questions, bug reports or format re
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "https://www.rawconvert.com/contact" },
+  alternates: { canonical: "https://rawconvert.com/contact" },
   openGraph: pageOpenGraph(`${TITLE} | RawConvert`, DESCRIPTION, "/contact"),
 };
 

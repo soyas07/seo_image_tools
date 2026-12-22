@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "BMP to PNG Converter — Free Online",
   description: "Convert BMP images to PNG free online. BMP files are large and uncompressed — PNG gives you lossless quality at a fraction of the size.",
   keywords: ["bmp to png", "bmp to png converter", "convert bmp to png online free", "bmp to jpg"],
-  alternates: { canonical: "https://www.rawconvert.com/bmp-to-png" },
+  alternates: { canonical: "https://rawconvert.com/bmp-to-png" },
   openGraph: pageOpenGraph("BMP to PNG Converter — Free Online", "Convert BMP images to PNG free online. BMP files are large and uncompressed — PNG gives you lossless quality at a fraction of the size.", "/bmp-to-png"),
 };
 

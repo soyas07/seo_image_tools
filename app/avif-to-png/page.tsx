@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: ["avif to png", "convert avif to png", "avif to png converter", "avif file to png", "online avif to png converter", "avif to jpg"],
-  alternates: { canonical: "https://www.rawconvert.com/avif-to-png" },
+  alternates: { canonical: "https://rawconvert.com/avif-to-png" },
   openGraph: pageOpenGraph(TITLE, DESCRIPTION, "/avif-to-png"),
 };
 

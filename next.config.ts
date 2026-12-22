@@ -6,8 +6,8 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["sharp", "heic-convert"],
 
   // No host redirect here on purpose: the Vercel domain settings already send
-  // rawconvert.com to www.rawconvert.com, and every canonical URL uses www
-  // (lib/seo.ts SITE_URL). Adding a www -> bare redirect would loop.
+  // www.rawconvert.com to rawconvert.com (308), and every canonical URL uses the
+  // bare domain (lib/seo.ts SITE_URL). Adding a bare -> www redirect would loop.
 };
 
 export default nextConfig;

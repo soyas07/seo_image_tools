@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: ["dng to jpg", "dng to jpg converter", "convert dng to jpg online free", "proraw to jpg", "dng converter"],
-  alternates: { canonical: "https://www.rawconvert.com/dng-to-jpg" },
+  alternates: { canonical: "https://rawconvert.com/dng-to-jpg" },
   openGraph: pageOpenGraph(TITLE, DESCRIPTION, "/dng-to-jpg"),
 };
 

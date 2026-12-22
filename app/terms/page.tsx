@@ -9,7 +9,7 @@ const DESCRIPTION = "The terms for using RawConvert's free online RAW and image 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "https://www.rawconvert.com/terms" },
+  alternates: { canonical: "https://rawconvert.com/terms" },
   openGraph: pageOpenGraph(`${TITLE} | RawConvert`, DESCRIPTION, "/terms"),
 };
 

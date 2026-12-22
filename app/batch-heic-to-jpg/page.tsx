@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Batch Convert HEIC to JPG — Convert 50 Files at Once Free",
   description: "Batch convert HEIC photos to JPG online free. Upload up to 50 iPhone photos at once. No software, no watermarks.",
   keywords: ["batch convert heic to jpg", "batch heic to jpg", "convert multiple heic to jpg", "heic to jpg bulk converter"],
-  alternates: { canonical: "https://www.rawconvert.com/batch-heic-to-jpg" },
+  alternates: { canonical: "https://rawconvert.com/batch-heic-to-jpg" },
   openGraph: pageOpenGraph("Batch Convert HEIC to JPG — Convert 50 Files at Once Free", "Batch convert HEIC photos to JPG online free. Upload up to 50 iPhone photos at once. No software, no watermarks.", "/batch-heic-to-jpg"),
 };
 

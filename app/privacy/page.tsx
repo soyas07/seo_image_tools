@@ -10,7 +10,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "https://www.rawconvert.com/privacy" },
+  alternates: { canonical: "https://rawconvert.com/privacy" },
   openGraph: pageOpenGraph(`${TITLE} | RawConvert`, DESCRIPTION, "/privacy"),
 };
 

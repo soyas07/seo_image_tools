@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: ["orf to jpg", "orf to jpg converter", "olympus raw to jpg", "convert orf to jpg online free", "om system raw to jpg"],
-  alternates: { canonical: "https://www.rawconvert.com/orf-to-jpg" },
+  alternates: { canonical: "https://rawconvert.com/orf-to-jpg" },
   openGraph: pageOpenGraph(TITLE, DESCRIPTION, "/orf-to-jpg"),
 };
 

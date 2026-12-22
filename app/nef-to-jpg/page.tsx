@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "NEF to JPG Converter — Free Nikon RAW Converter Online",
   description: "Convert Nikon NEF RAW photos to JPG, PNG or WebP free online. No Lightroom or Photoshop needed, no signup. Converted in your browser — nothing is uploaded.",
   keywords: ["nef to jpg", "nef to jpg online converter", "nikon raw to jpg", "convert nef to jpg free"],
-  alternates: { canonical: "https://www.rawconvert.com/nef-to-jpg" },
+  alternates: { canonical: "https://rawconvert.com/nef-to-jpg" },
   openGraph: pageOpenGraph("NEF to JPG Converter — Free Nikon RAW Converter Online", "Convert Nikon NEF RAW photos to JPG, PNG or WebP free online. No Lightroom or Photoshop needed, no signup. Converted in your browser — nothing is uploaded.", "/nef-to-jpg"),
 };
 

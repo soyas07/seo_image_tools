@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "ARW to JPG Converter — Free Sony RAW Converter Online",
   description: "Convert Sony ARW RAW photos from Alpha cameras to JPG, PNG or WebP free online. Full resolution, no editing software, no signup. Converted in your browser.",
   keywords: ["arw to jpg", "sony raw to jpg", "arw to jpg online", "convert arw to jpg free"],
-  alternates: { canonical: "https://www.rawconvert.com/arw-to-jpg" },
+  alternates: { canonical: "https://rawconvert.com/arw-to-jpg" },
   openGraph: pageOpenGraph("ARW to JPG Converter — Free Sony RAW Converter Online", "Convert Sony ARW RAW photos from Alpha cameras to JPG, PNG or WebP free online. Full resolution, no editing software, no signup. Converted in your browser.", "/arw-to-jpg"),
 };
 

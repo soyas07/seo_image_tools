@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: ["jpg to raw", "jpeg to raw converter", "convert jpg to raw", "jpg to raw converter online", "jpeg to tiff", "raw converter"],
-  alternates: { canonical: "https://www.rawconvert.com/jpg-to-raw" },
+  alternates: { canonical: "https://rawconvert.com/jpg-to-raw" },
   openGraph: pageOpenGraph(TITLE, DESCRIPTION, "/jpg-to-raw"),
 };
 
