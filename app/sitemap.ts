@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/seo";
 
 // Bump this when page content actually changes. A lastModified that changes on
 // every build tells Google nothing and it learns to ignore it.
-const LAST_UPDATED = new Date("2026-12-21");
+const LAST_UPDATED = new Date("2026-12-22");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

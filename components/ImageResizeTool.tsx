@@ -108,8 +108,8 @@ export default function ImageResizeTool() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
       <div className="mb-5">
-        <h1 className="text-xl font-medium text-gray-900 mb-1">Image resize</h1>
-        <p className="text-sm text-gray-500">Resize any image to exact pixel dimensions. Maintains aspect ratio by default.</p>
+        <h1 className="text-xl font-medium text-gray-900 mb-1">Image resizer</h1>
+        <p className="text-sm text-gray-500">Resize and scale any image to exact pixel dimensions. Keeps the aspect ratio by default — free online.</p>
       </div>
 
       {/* Stats */}
@@ -231,7 +231,7 @@ export default function ImageResizeTool() {
 
       <div className="mt-4 flex items-center gap-2 text-xs text-gray-400 bg-gray-50 rounded-xl px-4 py-3">
         <svg width="13" height="13" viewBox="0 0 13 13" fill="none" className="flex-shrink-0"><path d="M6.5 1L2 3v3.5c0 2.8 2.2 5 4.5 5.5C9.3 11.5 11.5 9.3 11.5 6.5V3L6.5 1z" stroke="#9CA3AF" strokeWidth="1.1" fill="none" /><path d="M4 6.5l1.5 1.5 3-3" stroke="#22C55E" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        Files processed securely — deleted from servers within 1 hour.
+        Converted in memory over an encrypted connection. Files are never stored or shared.
       </div>
 
       <AdSlot slot="rectangle" className="mt-6" />

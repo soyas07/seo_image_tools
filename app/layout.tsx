@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | RawConvert",
   },
   description:
-    "Free online RAW and image converter. Convert NEF, CR2, ARW, HEIC, AVIF, TIFF and more. No signup, no watermarks — files deleted within 1 hour.",
+    "Free online RAW and image converter. Convert NEF, CR2, ARW, HEIC, AVIF, TIFF and more. No signup, no watermarks, and your files are never stored.",
   keywords: ["raw converter", "image converter", "heic to jpg", "nef to jpg", "cr2 to jpg", "free online converter"],
   openGraph: { ...OG_DEFAULTS, url: SITE_URL },
   // No fixed title/description here: those would be shown for every page.

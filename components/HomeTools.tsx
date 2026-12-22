@@ -31,7 +31,7 @@ export default function HomeTools() {
       <div className="py-8 text-center">
         <h1 className="text-2xl font-medium text-gray-900 mb-2">Free online RAW converter &amp; image converter</h1>
         <p className="text-sm text-gray-500 max-w-md mx-auto mb-5">
-          Convert Nikon NEF, Canon CR2 and Sony ARW RAW photos, iPhone HEIC, AVIF, TIFF, WebP and more. No signup — files deleted within 1 hour.
+          Convert Nikon NEF, Canon CR2 and Sony ARW RAW photos, iPhone HEIC, AVIF, TIFF, WebP and more. No signup, and your files are never stored.
         </p>
         <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-2.5 max-w-sm mx-auto">
           <svg width="15" height="15" viewBox="0 0 15 15" fill="none" className="flex-shrink-0 text-gray-400">
@@ -112,7 +112,7 @@ export default function HomeTools() {
         <h2 className="text-sm font-medium text-gray-700 mb-4">Why RawConvert?</h2>
         <div className="grid grid-cols-3 gap-6">
           {[
-            { icon: "🔒", title: "Private",  desc: "Files deleted within 1 hour. Never stored or shared." },
+            { icon: "🔒", title: "Private",  desc: "RAW files never leave your device. Other files are never stored." },
             { icon: "⚡", title: "Fast",     desc: "Powered by Sharp + libvips. Most files done in seconds." },
             { icon: "🆓", title: "Free",     desc: "No account, no subscription, no watermarks. Ever." },
           ].map((item) => (

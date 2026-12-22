@@ -36,7 +36,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "What happens to my files?",
-    a: "RAW and JPG to RAW conversions run entirely in your browser, so those files never leave your device. Other formats are converted on our servers and deleted automatically within 1 hour. We never share them or use them for anything else.",
+    a: "RAW and JPG to RAW conversions run entirely in your browser, so those files never leave your device. Other formats are converted in memory on our server and sent straight back; they are never stored. We never share them or use them for anything else.",
   },
 ];
 

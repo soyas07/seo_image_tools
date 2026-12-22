@@ -308,7 +308,7 @@ export default function ConverterTool({
         <svg width="13" height="13" viewBox="0 0 13 13" fill="none" className="flex-shrink-0"><path d="M6.5 1L2 3v3.5c0 2.8 2.2 5 4.5 5.5C9.3 11.5 11.5 9.3 11.5 6.5V3L6.5 1z" stroke="#9CA3AF" strokeWidth="1.1" fill="none" /><path d="M4 6.5l1.5 1.5 3-3" stroke="#22C55E" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         {isClient
           ? "Converted in your browser — your file never leaves your device."
-          : "Files processed securely — never stored, never shared. Deleted automatically within 1 hour."}
+          : "Converted in memory over an encrypted connection. Files are never stored or shared."}
       </div>
 
       {/* In-content ad */}
