@@ -3,29 +3,27 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/copy-libraw.mjs",
+    "predev": "node scripts/copy-wasm.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/copy-libraw.mjs",
+    "prebuild": "node scripts/copy-wasm.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "@jsquash/webp": "^1.5.0",
     "@vercel/analytics": "^2.0.1",
-    "archiver": "^7.0.1",
     "clsx": "^2.1.1",
-    "heic-convert": "^2.1.0",
-    "jszip": "^3.10.1",
+    "libheif-js": "^1.23.7",
     "libraw-wasm": "^1.6.0",
     "next": "16.2.6",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "sharp": "^0.33.5",
-    "tailwind-merge": "^2.6.0"
+    "tailwind-merge": "^2.6.0",
+    "utif2": "^4.1.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@types/archiver": "^6.0.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

@@ -1,7 +1,7 @@
 /**
  * Finds the preview JPEG that cameras embed inside RAW files (NEF, CR2, ARW,
  * DNG, RAF, ORF, ...). Pure byte scanning on a Uint8Array, so the same code
- * runs in the browser and on the server (a Node Buffer is a Uint8Array).
+ * runs in the browser.
  */
 
 /** Index of the next FF D8 FF (JPEG start-of-image) at or after `from`, or -1. */
@@ -15,7 +15,7 @@ function findSoi(buf: Uint8Array, from: number): number {
 /**
  * Walks the JPEG starting at `start` (which points at an SOI marker) segment by
  * segment. Returns where it ends and whether it is a baseline/progressive JPEG
- * that browsers and Sharp can decode, or null if the bytes aren't a
+ * that browsers can decode, or null if the bytes aren't a
  * well-formed JPEG.
  *
  * Walking segments (rather than searching for the first FF D9) matters for two

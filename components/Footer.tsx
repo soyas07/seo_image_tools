@@ -72,7 +72,7 @@ export default function Footer() {
             </p>
             <div className="space-y-2">
               {[
-                "Files never stored",
+                "Nothing uploaded",
                 "No account required",
                 "No watermarks ever",
               ].map((item) => (

@@ -56,7 +56,6 @@ export default function JpgToRawPage() {
         inputFormat="jpg"
         defaultOutputFormat="tiff"
         outputFormats={["tiff", "png"]}
-        engine="lossless"
       />
       <div className="max-w-2xl mx-auto px-4">
         <section className="border-t border-gray-100 pt-8 mb-8 space-y-3 text-xs text-gray-600 leading-relaxed">

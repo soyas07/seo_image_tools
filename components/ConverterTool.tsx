@@ -3,18 +3,20 @@
 import { useState, useRef, useCallback } from "react";
 import { cn, formatBytes, getSavingsPercent } from "@/lib/utils";
 import AdSlot from "@/components/AdSlot";
-import { convertRawPreview, convertRawFull, convertToLossless } from "@/lib/clientConvert";
+import { convertRawPreview, convertRawFull, convertImage } from "@/lib/clientConvert";
 
 type OutputFormat = "jpg" | "png" | "webp" | "tiff";
 
 // PNG and TIFF are lossless, so a quality setting does not apply to them.
 const LOSSLESS: OutputFormat[] = ["png", "tiff"];
 /**
- * Where conversion happens. "server" posts to an API route (limited to 4.5 MB
- * on Vercel). "raw" and "lossless" run entirely in the browser.
+ * How the file is decoded. Both run entirely in the browser: nothing is uploaded.
+ * "image" handles regular formats (HEIC, AVIF, WebP, PNG, TIFF, BMP, JPG…);
+ * "raw" handles camera RAW files (embedded preview, or full resolution with LibRaw).
  */
-type Engine = "server" | "raw" | "lossless";
-const CLIENT_MAX_BYTES = 200 * 1024 * 1024;
+type Engine = "image" | "raw";
+const MAX_BYTES = 200 * 1024 * 1024;
+const MAX_BATCH = 50;
 type FileStatus = "queued" | "converting" | "done" | "error";
 
 interface ConvertFile {
@@ -35,7 +37,6 @@ interface ConverterToolProps {
   title: string;
   subtitle: string;
   isBatch?: boolean;
-  apiRoute?: string;
   outputFormats?: OutputFormat[];
   engine?: Engine;
 }
@@ -46,11 +47,9 @@ export default function ConverterTool({
   title,
   subtitle,
   isBatch = false,
-  apiRoute = "/api/convert",
   outputFormats = ["jpg", "png", "webp"],
-  engine = "server",
+  engine = "image",
 }: ConverterToolProps) {
-  const isClient = engine !== "server";
   const [fullRes, setFullRes] = useState(false);
   const [files, setFiles] = useState<ConvertFile[]>([]);
   const [quality, setQuality] = useState(90);
@@ -61,7 +60,8 @@ export default function ConverterTool({
   const addFiles = useCallback((newFiles: File[]) => {
     setFiles((prev) => [
       ...prev,
-      ...newFiles.map((f) => ({ id: Math.random().toString(36).slice(2), file: f, status: "queued" as FileStatus })),
+      // At most MAX_BATCH files in the list at once.
+      ...newFiles.slice(0, Math.max(0, MAX_BATCH - prev.length)).map((f) => ({ id: Math.random().toString(36).slice(2), file: f, status: "queued" as FileStatus })),
     ]);
   }, []);
 
@@ -81,34 +81,17 @@ export default function ConverterTool({
   const convertFile = async (entry: ConvertFile) => {
     setFiles((prev) => prev.map((f) => (f.id === entry.id ? { ...f, status: "converting" } : f)));
     try {
-      if (isClient) {
-        if (entry.file.size > CLIENT_MAX_BYTES) throw new Error("File too large. Max size is 200 MB.");
-        const result =
-          engine === "lossless"
-            ? await convertToLossless(entry.file, format === "tiff" ? "tiff" : "png")
-            : fullRes
-              ? await convertRawFull(entry.file, format, quality)
-              : await convertRawPreview(entry.file, format, quality);
-        const outputUrl = URL.createObjectURL(result.blob);
-        const outputName = `${entry.file.name.replace(/\.[^.]+$/, "")}.${format}`;
-        const outputDims = result.width ? `${result.width} × ${result.height}` : undefined;
-        setFiles((prev) => prev.map((f) => f.id === entry.id ? { ...f, status: "done", outputUrl, outputName, outputSize: result.blob.size, outputDims } : f));
-        return;
-      }
-      const fd = new FormData();
-      fd.append("file", entry.file);
-      fd.append("quality", quality.toString());
-      fd.append("format", format);
-      const res = await fetch(apiRoute, { method: "POST", body: fd });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({ error: "Conversion failed" }));
-        throw new Error(err.error ?? "Conversion failed");
-      }
-      const blob = await res.blob();
-      const outputUrl = URL.createObjectURL(blob);
-      const baseName = entry.file.name.replace(/\.[^.]+$/, "");
-      const outputName = `${baseName}.${format === "jpg" ? "jpg" : format}`;
-      setFiles((prev) => prev.map((f) => f.id === entry.id ? { ...f, status: "done", outputUrl, outputName, outputSize: blob.size } : f));
+      if (entry.file.size > MAX_BYTES) throw new Error("File too large. Max size is 200 MB.");
+      const result =
+        engine === "image"
+          ? await convertImage(entry.file, format, quality)
+          : fullRes
+            ? await convertRawFull(entry.file, format, quality)
+            : await convertRawPreview(entry.file, format, quality);
+      const outputUrl = URL.createObjectURL(result.blob);
+      const outputName = `${entry.file.name.replace(/\.[^.]+$/, "")}.${format}`;
+      const outputDims = result.width ? `${result.width} × ${result.height}` : undefined;
+      setFiles((prev) => prev.map((f) => f.id === entry.id ? { ...f, status: "done", outputUrl, outputName, outputSize: result.blob.size, outputDims } : f));
     } catch (error) {
       setFiles((prev) => prev.map((f) => f.id === entry.id ? { ...f, status: "error", error: (error as Error).message } : f));
     }
@@ -116,9 +99,8 @@ export default function ConverterTool({
 
   const convertAll = async () => {
     const queued = files.filter((f) => f.status === "queued");
-    // In-browser decoding is memory-heavy, so convert one file at a time there.
-    const parallel = isClient ? 1 : 3;
-    for (let i = 0; i < queued.length; i += parallel) await Promise.all(queued.slice(i, i + parallel).map(convertFile));
+    // In-browser decoding is memory-heavy, so convert one file at a time.
+    for (const entry of queued) await convertFile(entry);
   };
 
   const downloadFile = (entry: ConvertFile) => {
@@ -155,8 +137,8 @@ export default function ConverterTool({
       {/* Stats bar */}
       <div className="grid grid-cols-3 gap-2 mb-5">
         {[
-          { n: "Private", l: isClient ? "Runs in your browser" : "Files never stored" },
-          { n: isClient ? "200 MB" : "50 MB", l: "Max file size" },
+          { n: "Private", l: "Runs in your browser" },
+          { n: "200 MB", l: "Max file size" },
           { n: isBatch ? "50" : "Free", l: isBatch ? "Files per batch" : "No signup" },
         ].map((s) => (
           <div key={s.l} className="bg-gray-50 rounded-lg px-3 py-2">
@@ -184,7 +166,7 @@ export default function ConverterTool({
             </svg>
           </div>
           <p className="text-sm font-medium text-gray-800 mb-1">Drop {isBatch ? "files" : "a file"} here, or click to browse</p>
-          <p className="text-xs text-gray-400 mb-4">{acceptExtensions.join(", ")} · Max {isBatch ? "50 files, " : ""}{isClient ? "200" : "50"} MB each</p>
+          <p className="text-xs text-gray-400 mb-4">{acceptExtensions.join(", ")} · Max {isBatch ? "50 files, " : ""}200 MB each</p>
           <span className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-blue-600 bg-blue-50 rounded-lg">
             Choose {isBatch ? "files" : "file"}
           </span>
@@ -306,9 +288,7 @@ export default function ConverterTool({
       {/* Privacy strip */}
       <div className="mt-4 flex items-center gap-2 text-xs text-gray-400 bg-gray-50 rounded-xl px-4 py-3">
         <svg width="13" height="13" viewBox="0 0 13 13" fill="none" className="flex-shrink-0"><path d="M6.5 1L2 3v3.5c0 2.8 2.2 5 4.5 5.5C9.3 11.5 11.5 9.3 11.5 6.5V3L6.5 1z" stroke="#9CA3AF" strokeWidth="1.1" fill="none" /><path d="M4 6.5l1.5 1.5 3-3" stroke="#22C55E" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        {isClient
-          ? "Converted in your browser — your file never leaves your device."
-          : "Converted in memory over an encrypted connection. Files are never stored or shared."}
+        Converted in your browser — your {isBatch ? "files never leave" : "file never leaves"} your device.
       </div>
 
       {/* In-content ad */}

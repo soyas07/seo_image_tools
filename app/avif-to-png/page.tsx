@@ -25,7 +25,7 @@ const FAQ_ITEMS = [
   { q: "Why won't my AVIF file open?", a: "Older versions of Windows, Photoshop, Word, PowerPoint and many upload forms don't support AVIF. Converting to PNG or JPG makes the image open everywhere." },
   { q: "Will I lose quality converting AVIF to PNG?", a: "No. PNG is lossless, so the PNG keeps every pixel of the decoded AVIF image, and transparent backgrounds are kept too. The PNG file will usually be larger than the AVIF." },
   { q: "Should I convert AVIF to PNG or JPG?", a: "Choose PNG for graphics, screenshots and images with transparency, or when you'll edit the image further. Choose JPG for photos when you want a smaller file. Switch the Output format before converting." },
-  { q: "Is this AVIF converter free?", a: "Yes, it's free with no watermark and no signup. Your image is converted in memory and sent straight back; we never store it." },
+  { q: "Is this AVIF converter free?", a: "Yes, it's free with no watermark and no signup. Your image is converted in your browser, so it's never uploaded." },
 ];
 
 export default function AvifToPngPage() {

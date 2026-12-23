@@ -26,7 +26,7 @@ const FAQ_ITEMS = [
   { q: "Will converting WebP to JPG lose quality?", a: "Very little. At the default 90% quality the JPG looks the same as the WebP. JPG can't store transparency, so transparent areas become white. If your image has a transparent background, convert WebP to PNG instead." },
   { q: "Can I convert WebP to PNG instead?", a: "Yes. Choose PNG in the Output format box before converting. PNG is lossless and keeps transparent backgrounds." },
   { q: "How do I open a WebP file on Windows or Mac?", a: "Recent versions of Windows Photos and macOS Preview can open WebP, but many editors, upload forms and older apps can't. Converting to JPG is the simplest way to make the image work everywhere." },
-  { q: "Is this WebP converter free and safe?", a: "Yes, it's free with no watermark and no signup. Your image is converted in memory and sent straight back to you; we never store it." },
+  { q: "Is this WebP converter free and safe?", a: "Yes, it's free with no watermark and no signup. Your image is converted in your browser, so it's never uploaded." },
 ];
 
 export default function WebpToJpgPage() {

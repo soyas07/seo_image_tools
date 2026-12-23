@@ -3,9 +3,11 @@
 import { useState, useRef } from "react";
 import { cn, formatBytes } from "@/lib/utils";
 import AdSlot from "@/components/AdSlot";
+import { decodeImage, encodeCanvas, resizeCanvas, type FitMode } from "@/lib/clientConvert";
 
-type FitMode = "inside" | "cover" | "contain" | "fill";
 type OutputFormat = "jpg" | "png" | "webp";
+const MAX_BYTES = 200 * 1024 * 1024;
+const MAX_SIDE = 20000;
 
 export default function ImageResizeTool() {
   const [file, setFile] = useState<File | null>(null);
@@ -22,23 +24,36 @@ export default function ImageResizeTool() {
   const [outputUrl, setOutputUrl] = useState("");
   const [outputName, setOutputName] = useState("");
   const [outputSize, setOutputSize] = useState(0);
+  const [outputDims, setOutputDims] = useState("");
   const [error, setError] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
+  // The decoded image, kept so it can be resized again with other settings.
+  const sourceRef = useRef<HTMLCanvasElement | null>(null);
 
-  const loadFile = (f: File) => {
+  const loadFile = async (f: File) => {
     setFile(f);
     setOutputUrl("");
     setError("");
-    const img = new Image();
-    const url = URL.createObjectURL(f);
-    img.onload = () => {
-      setOrigW(img.naturalWidth);
-      setOrigH(img.naturalHeight);
-      setWidth(String(img.naturalWidth));
-      setHeight(String(img.naturalHeight));
-      URL.revokeObjectURL(url);
-    };
-    img.src = url;
+    setOrigW(0);
+    setOrigH(0);
+    sourceRef.current = null;
+    if (f.size > MAX_BYTES) {
+      setError("File too large. Max size is 200 MB.");
+      return;
+    }
+    setLoading(true);
+    try {
+      const canvas = await decodeImage(f);
+      sourceRef.current = canvas;
+      setOrigW(canvas.width);
+      setOrigH(canvas.height);
+      setWidth(String(canvas.width));
+      setHeight(String(canvas.height));
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleDrop = (e: React.DragEvent) => {
@@ -69,26 +84,24 @@ export default function ImageResizeTool() {
   };
 
   const resize = async () => {
-    if (!file) return;
+    const source = sourceRef.current;
+    if (!file || !source) return;
+    const w = parseInt(width) || undefined;
+    const h = parseInt(height) || undefined;
+    if ((!w && !h) || (w !== undefined && (w < 1 || w > MAX_SIDE)) || (h !== undefined && (h < 1 || h > MAX_SIDE))) {
+      setError(`Enter a width or height between 1 and ${MAX_SIDE.toLocaleString("en-US")} pixels.`);
+      return;
+    }
     setLoading(true);
     setError("");
     try {
-      const fd = new FormData();
-      fd.append("file", file);
-      fd.append("width", width);
-      fd.append("height", height);
-      fd.append("fit", fit);
-      fd.append("format", format);
-      fd.append("quality", quality.toString());
-      const res = await fetch("/api/resize", { method: "POST", body: fd });
-      if (!res.ok) {
-        const e = await res.json().catch(() => ({ error: "Resize failed" }));
-        throw new Error(e.error ?? "Resize failed");
-      }
-      const blob = await res.blob();
-      setOutputUrl(URL.createObjectURL(blob));
+      // Let the button show "Resizing…" before the (synchronous) canvas work starts.
+      await new Promise((r) => setTimeout(r, 0));
+      const result = await encodeCanvas(resizeCanvas(source, w, h, fit, format), format, quality);
+      setOutputUrl(URL.createObjectURL(result.blob));
       setOutputName(`${file.name.replace(/\.[^.]+$/, "")}_resized.${format}`);
-      setOutputSize(blob.size);
+      setOutputSize(result.blob.size);
+      setOutputDims(`${result.width} × ${result.height}`);
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -103,7 +116,7 @@ export default function ImageResizeTool() {
     a.click();
   };
 
-  const reset = () => { setFile(null); setOutputUrl(""); setError(""); };
+  const reset = () => { setFile(null); setOutputUrl(""); setError(""); sourceRef.current = null; };
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
@@ -114,7 +127,7 @@ export default function ImageResizeTool() {
 
       {/* Stats */}
       <div className="grid grid-cols-3 gap-2 mb-5">
-        {[{ n: "50 MB", l: "Max file size" }, { n: "Any format", l: "JPG, PNG, WebP" }, { n: "Free", l: "No watermark" }].map((s) => (
+        {[{ n: "200 MB", l: "Max file size" }, { n: "Any format", l: "JPG, PNG, WebP, HEIC" }, { n: "Free", l: "No watermark" }].map((s) => (
           <div key={s.l} className="bg-gray-50 rounded-lg px-3 py-2">
             <p className="text-sm font-medium text-gray-900">{s.n}</p>
             <p className="text-xs text-gray-400 mt-0.5">{s.l}</p>
@@ -137,8 +150,8 @@ export default function ImageResizeTool() {
             </svg>
           </div>
           <p className="text-sm font-medium text-gray-800 mb-1">Drop an image here, or click to browse</p>
-          <p className="text-xs text-gray-400">JPG, PNG, WebP, GIF · Max 50 MB</p>
-          <input ref={fileInputRef} type="file" accept="image/*" onChange={handleInput} className="hidden" />
+          <p className="text-xs text-gray-400">JPG, PNG, WebP, HEIC, AVIF, TIFF, GIF · Max 200 MB</p>
+          <input ref={fileInputRef} type="file" accept="image/*,.heic,.heif,.tif,.tiff" onChange={handleInput} className="hidden" />
         </div>
       )}
 
@@ -151,7 +164,7 @@ export default function ImageResizeTool() {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-medium text-gray-800 truncate">{file.name}</p>
-              <p className="text-xs text-gray-400 mt-0.5">{formatBytes(file.size)} · {origW} × {origH}px</p>
+              <p className="text-xs text-gray-400 mt-0.5">{formatBytes(file.size)}{origW ? ` · ${origW} × ${origH}px` : loading ? " · Reading image…" : ""}</p>
             </div>
             <button onClick={reset} className="text-xs text-gray-400 hover:text-gray-600">Change</button>
           </div>
@@ -203,9 +216,9 @@ export default function ImageResizeTool() {
           {error && <p className="text-xs text-red-500 mb-3 bg-red-50 px-3 py-2 rounded-lg">{error}</p>}
 
           {!outputUrl ? (
-            <button onClick={resize} disabled={loading || (!width && !height)} className="w-full py-3 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-sm font-semibold rounded-xl transition-colors flex items-center justify-center gap-2">
+            <button onClick={resize} disabled={loading || !origW || (!width && !height)} className="w-full py-3 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-sm font-semibold rounded-xl transition-colors flex items-center justify-center gap-2">
               {loading ? (
-                <><svg className="animate-spin" width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="5.5" stroke="rgba(255,255,255,0.3)" strokeWidth="2" /><path d="M7.5 2a5.5 5.5 0 015.5 5.5" stroke="white" strokeWidth="2" strokeLinecap="round" /></svg>Resizing…</>
+                <><svg className="animate-spin" width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="5.5" stroke="rgba(255,255,255,0.3)" strokeWidth="2" /><path d="M7.5 2a5.5 5.5 0 015.5 5.5" stroke="white" strokeWidth="2" strokeLinecap="round" /></svg>{origW ? "Resizing…" : "Reading image…"}</>
               ) : "Resize image"}
             </button>
           ) : (
@@ -214,7 +227,7 @@ export default function ImageResizeTool() {
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#22C55E" /><path d="M4.5 8l2 2 5-5" stroke="white" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-medium text-gray-800">{outputName}</p>
-                  <p className="text-xs text-gray-500 mt-0.5">{width} × {height}px · {formatBytes(outputSize)}</p>
+                  <p className="text-xs text-gray-500 mt-0.5">{outputDims}px · {formatBytes(outputSize)}</p>
                 </div>
               </div>
               <button onClick={download} className="w-full py-3 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold rounded-xl transition-colors flex items-center justify-center gap-2">
@@ -231,7 +244,7 @@ export default function ImageResizeTool() {
 
       <div className="mt-4 flex items-center gap-2 text-xs text-gray-400 bg-gray-50 rounded-xl px-4 py-3">
         <svg width="13" height="13" viewBox="0 0 13 13" fill="none" className="flex-shrink-0"><path d="M6.5 1L2 3v3.5c0 2.8 2.2 5 4.5 5.5C9.3 11.5 11.5 9.3 11.5 6.5V3L6.5 1z" stroke="#9CA3AF" strokeWidth="1.1" fill="none" /><path d="M4 6.5l1.5 1.5 3-3" stroke="#22C55E" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        Converted in memory over an encrypted connection. Files are never stored or shared.
+        Resized in your browser — your image never leaves your device.
       </div>
 
       <AdSlot slot="rectangle" className="mt-6" />

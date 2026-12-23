@@ -31,7 +31,7 @@ const FORMATS = [
 const FAQ_ITEMS = [
   { q: "What is a RAW file?", a: "A RAW file is the unprocessed data from a camera's sensor. It keeps more detail and dynamic range than a JPG, but every brand uses its own format and most apps, websites and phones can't open them." },
   { q: "Which RAW formats does this converter support?", a: "Nikon NEF, Canon CR2, Sony ARW, Adobe DNG (including iPhone ProRAW), Fujifilm RAF and Olympus / OM System ORF. Drop any of them here and we detect the format automatically." },
-  { q: "Does it support Canon CR3?", a: "Not yet. CR3 is used by newer Canon cameras such as the R5, R6 and R50. For now, convert CR3 to DNG with Adobe's free DNG Converter, then upload the DNG here." },
+  { q: "Does it support Canon CR3?", a: "Not yet. CR3 is used by newer Canon cameras such as the R5, R6 and R50. For now, convert CR3 to DNG with Adobe's free DNG Converter, then convert the DNG here." },
   { q: "Will the JPG be full resolution?", a: "Yes, with Full resolution switched on: it decodes the camera's sensor data in your browser, taking about 10 seconds for most cameras and 20–30 seconds for Fujifilm. With it off, you get the preview image stored in the RAW file instantly. That preview is full size for Nikon, Canon and iPhone ProRAW, but smaller for Fujifilm and Olympus, and only about 1616 × 1080 for Sony." },
   { q: "Do I need Lightroom or Photoshop?", a: "No. Everything runs in your browser, so your RAW files are never uploaded. There's nothing to install and no account to create." },
   { q: "Can I convert JPG to RAW?", a: "A JPG can't become a true RAW file, because the extra sensor data is gone. Our JPG to RAW tool converts it to lossless TIFF instead, which is the closest equivalent for editing." },

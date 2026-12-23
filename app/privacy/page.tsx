@@ -5,7 +5,7 @@ import { pageOpenGraph } from "@/lib/seo";
 
 const TITLE = "Privacy Policy";
 const DESCRIPTION =
-  "How RawConvert handles your files and data. RAW conversions run in your browser; other files are converted in memory and never stored.";
+  "How RawConvert handles your files and data. Every conversion runs in your browser, so your images are never uploaded.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -16,30 +16,26 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <InfoPage title="Privacy policy" updated="22 December 2026">
+    <InfoPage title="Privacy policy" updated="24 December 2026">
       <p>
         RawConvert (rawconvert.com) is a free online image converter. This page explains what happens to your files
-        and what little data we collect. The short version: we never keep your images, we don&apos;t use cookies, and
-        we don&apos;t sell or share anything.
+        and what little data we collect. The short version: your images never leave your device, we don&apos;t use
+        cookies, and we don&apos;t sell or share anything.
       </p>
 
       <h2>Your files</h2>
-      <p>How a file is handled depends on the tool you use.</p>
-      <ul>
-        <li>
-          <strong>Converted in your browser (never uploaded):</strong> all camera RAW tools (
-          <Link href="/raw-to-jpg">RAW to JPG</Link>, NEF, CR2, ARW, DNG, RAF and ORF), <Link href="/jpg-to-raw">JPG to RAW (TIFF)</Link>{" "}
-          and <Link href="/image-to-base64">Image to Base64</Link>. Your file is read and converted by code running on
-          your own device. It is never sent to us. The optional Full resolution decoder is downloaded from our site and
-          also runs on your device.
-        </li>
-        <li>
-          <strong>Converted on our server:</strong>{" "}HEIC, AVIF, TIFF, WebP, PNG and BMP conversion, batch HEIC
-          conversion and image resizing. Your file is sent to our server over an encrypted (HTTPS) connection,
-          converted in memory, and the result is sent straight back to you. We don&apos;t save your files to disk or
-          to any storage, and nobody looks at them. They are gone as soon as the conversion finishes.
-        </li>
-      </ul>
+      <p>
+        Every tool on RawConvert converts your files in your browser: the camera RAW tools (
+        <Link href="/raw-to-jpg">RAW to JPG</Link>, NEF, CR2, ARW, DNG, RAF and ORF), HEIC, AVIF, TIFF, WebP, PNG and
+        BMP conversion, batch HEIC conversion, <Link href="/image-resize">image resizing</Link>,{" "}
+        <Link href="/jpg-to-raw">JPG to RAW (TIFF)</Link> and <Link href="/image-to-base64">Image to Base64</Link>.
+      </p>
+      <p>
+        Your file is read and converted by code running on your own device. It is never sent to us, so we never see,
+        store or share it. Some tools download a decoder from our site the first time you need it (for example for
+        HEIC photos or Full resolution RAW decoding); it also runs on your device. Converted images don&apos;t keep
+        the original&apos;s EXIF metadata, such as camera details or GPS location.
+      </p>
 
       <h2>Analytics</h2>
       <p>

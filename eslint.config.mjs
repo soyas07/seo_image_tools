@@ -12,8 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Vendored libraw-wasm runtime, copied by scripts/copy-libraw.mjs
+    // Vendored decoders/encoders, copied from node_modules by scripts/copy-wasm.mjs
     "public/libraw/**",
+    "public/libheif/**",
+    "public/webp/**",
   ]),
 ]);
 

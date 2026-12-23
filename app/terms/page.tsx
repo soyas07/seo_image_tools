@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <InfoPage title="Terms of use" updated="22 December 2026">
+    <InfoPage title="Terms of use" updated="24 December 2026">
       <p>
         By using RawConvert (rawconvert.com) you agree to these terms. If you don&apos;t agree, please don&apos;t use
         the site.
@@ -38,7 +38,7 @@ export default function TermsPage() {
       <ul>
         <li>use the service for anything illegal, or to process content you have no right to use;</li>
         <li>try to disrupt, overload or break the site, or get around its limits;</li>
-        <li>use automated scripts to send large numbers of requests to our server.</li>
+        <li>use automated scripts to send large numbers of requests to the site.</li>
       </ul>
 
       <h2>No warranty</h2>
@@ -60,11 +60,19 @@ export default function TermsPage() {
         <a href="https://www.libraw.org/" rel="noopener noreferrer" target="_blank">
           LibRaw
         </a>
-        , licensed under the GNU LGPL 2.1 and CDDL 1.0. Server-side conversion uses{" "}
-        <a href="https://sharp.pixelplumbing.com/" rel="noopener noreferrer" target="_blank">
-          sharp
+        , licensed under the GNU LGPL 2.1 and CDDL 1.0. HEIC decoding uses{" "}
+        <a href="https://github.com/strukturag/libheif" rel="noopener noreferrer" target="_blank">
+          libheif
         </a>{" "}
-        and libvips.
+        (via libheif-js, GNU LGPL 3.0). WebP encoding in browsers that can&apos;t write WebP uses{" "}
+        <a href="https://chromium.googlesource.com/webm/libwebp" rel="noopener noreferrer" target="_blank">
+          libwebp
+        </a>{" "}
+        (BSD licence, via jSquash, Apache 2.0). TIFF decoding uses{" "}
+        <a href="https://github.com/photopea/UTIF.js" rel="noopener noreferrer" target="_blank">
+          UTIF.js
+        </a>{" "}
+        (MIT licence).
       </p>
 
       <h2>Changes</h2>

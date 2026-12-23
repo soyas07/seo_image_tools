@@ -7,10 +7,10 @@ import { toolJsonLd, pageOpenGraph } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "TIFF to JPG Converter — Free Online",
-  description: "Convert TIFF and TIF images to JPG free online. Handles large files up to 50 MB and can also output PNG or WebP. No software, no signup, no watermarks.",
+  description: "Convert TIFF and TIF images to JPG free online. Handles large files up to 200 MB, right in your browser, and can also output PNG or WebP. No uploads, no signup, no watermarks.",
   keywords: ["tiff to jpg", "tiff to jpg converter online", "convert tiff to jpeg free", "tif to jpg"],
   alternates: { canonical: "https://rawconvert.com/tiff-to-jpg" },
-  openGraph: pageOpenGraph("TIFF to JPG Converter — Free Online", "Convert TIFF and TIF images to JPG free online. Handles large files up to 50 MB and can also output PNG or WebP. No software, no signup, no watermarks.", "/tiff-to-jpg"),
+  openGraph: pageOpenGraph("TIFF to JPG Converter — Free Online", "Convert TIFF and TIF images to JPG free online. Handles large files up to 200 MB, right in your browser, and can also output PNG or WebP. No uploads, no signup, no watermarks.", "/tiff-to-jpg"),
 };
 
 const FAQ_ITEMS = [

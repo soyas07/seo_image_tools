@@ -32,13 +32,17 @@ export default function AboutPage() {
       <h2>How it works</h2>
       <ul>
         <li>
-          <strong>RAW files are converted in your browser.</strong> Nothing is uploaded. By default we use the
-          full-quality JPEG preview your camera stores inside the RAW file, which is instant. Turn on Full resolution
-          to decode every pixel from the sensor data instead.
+          <strong>Everything is converted in your browser.</strong> Nothing is uploaded, so there&apos;s no upload
+          limit to wait on and no copy of your photos on anyone&apos;s server. See the{" "}
+          <Link href="/privacy">privacy policy</Link>.
         </li>
         <li>
-          <strong>Other formats</strong> (HEIC, AVIF, TIFF, WebP, PNG, BMP) are converted on our server in memory and
-          sent straight back. They are never stored. See the <Link href="/privacy">privacy policy</Link>.
+          <strong>RAW files:</strong> by default we use the full-quality JPEG preview your camera stores inside the RAW
+          file, which is instant. Turn on Full resolution to decode every pixel from the sensor data instead.
+        </li>
+        <li>
+          <strong>Other formats</strong> (HEIC, AVIF, TIFF, WebP, PNG, BMP) are decoded by your browser, or by a small
+          decoder that runs on your device when your browser can&apos;t read the format itself.
         </li>
       </ul>
 

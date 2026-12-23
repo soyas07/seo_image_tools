@@ -24,9 +24,9 @@ const FAQ_ITEMS = [
   { q: "What is a HEIC file?", a: "HEIC (High Efficiency Image Container) is the photo format iPhones and iPads use by default since iOS 11. It stores photos at about half the size of JPG with the same quality, but Windows, Android, many websites and older apps can't open it." },
   { q: "Is HEIC to JPEG the same as HEIC to JPG?", a: "Yes. JPG and JPEG are two names for the same format, so this converter handles both. The file is saved with a .jpg extension, which every device recognises." },
   { q: "How do I convert HEIC to JPG without losing quality?", a: "Use a quality setting of 85–95%. At 90% (the default), the JPG looks the same as the original HEIC. Choose PNG if you need a lossless file for editing." },
-  { q: "Can I convert multiple HEIC files at once?", a: "Yes. Use our batch HEIC to JPG converter to convert up to 50 photos in one go and download them all as a ZIP." },
+  { q: "Can I convert multiple HEIC files at once?", a: "Yes. Use our batch HEIC to JPG converter to convert up to 50 photos in one go and download them all with one click." },
   { q: "How do I stop my iPhone saving photos as HEIC?", a: "On your iPhone, open Settings → Camera → Formats and choose Most Compatible. New photos will be saved as JPG. Existing HEIC photos still need converting." },
-  { q: "Are my photos safe?", a: "Yes. Photos are converted in memory and sent straight back to you; we never store, share or look at them." },
+  { q: "Are my photos safe?", a: "Yes. Photos are converted in your browser, so they never leave your device. We never see, store or share them." },
 ];
 
 export default function HeicToJpgPage() {
